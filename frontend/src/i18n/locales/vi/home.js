@@ -1,0 +1,17 @@
+export default {
+  "home.welcome": "Chào mừng đến với CIMS CINEMA",
+  "home.heroSubtitle": "Khám phá thế giới điện ảnh tuyệt vời",
+  "home.bookNow": "Đặt vé ngay",
+  "home.viewDetails": "Xem chi tiết",
+  "home.nowShowing": "Đang chiếu",
+  "home.comingSoon": "Sắp chiếu",
+  "home.quickBooking": "Đặt vé nhanh",
+  "home.selectCinema": "Chọn rạp phim",
+  "home.selectDate": "Chọn ngày",
+  "home.selectTime": "Chọn giờ",
+  "home.searchMovies": "Tìm kiếm phim",
+  "home.searchPlaceholder": "Nhập tên phim...",
+  "home.membershipTitle": "Thành viên VIP",
+  "home.membershipDesc": "Tận hưởng đặc quyền đặc biệt",
+  "home.joinNow": "Tham gia ngay",
+};

@@ -1,0 +1,346 @@
+.register-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.register-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(220, 20, 60, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.register-card {
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 20px;
+    padding: 50px 45px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(220, 20, 60, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(220, 20, 60, 0.2);
+    margin-top: 100px;
+    margin-bottom: 50px;
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* FogotPassword + Register + OTP*/
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.register-title {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    margin-top: 0;
+}
+
+.register-subtitle {
+    color: #888888;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.register-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.register-form-label {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.register-form-input {
+    width: 100%;
+    padding: 18px 20px;
+    background: rgba(40, 40, 40, 0.8);
+    border: 2px solid rgba(60, 60, 60, 0.5);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.register-form-input::placeholder {
+    color: #888888;
+    font-size: 16px;
+}
+
+.register-form-input:focus {
+    border-color: #dc143c;
+    background: rgba(40, 40, 40, 1);
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+}
+
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.terms-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #e50914;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.terms-text {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+    user-select: none;
+}
+
+.terms-link {
+    color: #e50914;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.terms-link:hover {
+    color: #ff1744;
+    text-decoration: underline;
+}
+
+.register-submit-button {
+    width: 100%;
+    padding: 17px;
+    background: #e50914;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.register-submit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.register-submit-button:hover::before {
+    left: 100%;
+}
+
+.register-submit-button:hover {
+    background: #d40813;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.register-submit-button:active {
+    transform: translateY(0);
+}
+
+.register-submit-button:disabled {
+    background: #8b0000;
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.register-submit-button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.login-text {
+    color: #cccccc;
+    font-size: 16px;
+}
+
+.login-action {
+    color: #e50914;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-action:hover {
+    color: #ff1744;
+    text-decoration: underline;
+}
+
+/* Form validation styles */
+.register-form-input.error {
+    border-color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+}
+
+.register-form-input.success {
+    border-color: #00aa00;
+    background: rgba(0, 170, 0, 0.1);
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.success-message {
+    color: #00aa00;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+
+    .register-card {
+        padding: 35px 30px;
+        border-radius: 16px;
+    }
+
+    .register-title {
+        font-size: 24px;
+    }
+
+    .register-title {
+        font-size: 28px;
+    }
+
+    .register-form-input {
+        padding: 16px 18px;
+    }
+
+    .register-submit-button {
+        padding: 18px;
+    }
+
+    .terms-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .terms-checkbox {
+        margin-top: 0;
+    }
+}
+
+/* Animation for form elements */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.register-form-input:focus {
+    animation: pulse 0.3s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(220, 20, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 20, 60, 0);
+    }
+}
+
+/* Loading animation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.register-submit-button:disabled::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+/* Hover effects for better UX */
+.register-form-group:hover .form-label {
+    color: #ffffff;
+}
+
+.terms-group:hover .terms-text {
+    color: #ffffff;
+}
+
+/* Focus states for accessibility */
+.terms-checkbox:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+.register-submit-button:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}

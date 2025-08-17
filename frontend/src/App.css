@@ -1,0 +1,118 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: #e5e7eb;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #000000 0%, #7f1d1d 50%, #000000 100%);
+  min-height: 100vh;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Light Theme (Root) */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0e0e0e;
+  --primary-foreground: #fafafa;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f3f4f6;
+  --muted-foreground: #737373;
+  --accent: #f3f4f6;
+  --accent-foreground: #0a0a0a;
+  --destructive: #f43f5e;
+  --destructive-foreground: #fafafa;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #0a0a0a;
+  --chart-1: #1e90ff;
+  --chart-2: #6b7280;
+  --chart-3: #3d5a80;
+  --chart-4: #b0b7c0;
+  --chart-5: #6b7280;
+  --radius: 0.5rem;
+  --sidebar-background: #f3f4f6;
+  --sidebar-foreground: #4b5563;
+  --sidebar-primary: #1f2937;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #e5e7eb;
+  --sidebar-accent-foreground: #1f2937;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #3b82f6;
+}
+
+/* Dark Theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #0a0a0a;
+  --card-foreground: #fafafa;
+  --popover: #0a0a0a;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #252525;
+  --secondary-foreground: #fafafa;
+  --muted: #252525;
+  --muted-foreground: #a1a1aa;
+  --accent: #252525;
+  --accent-foreground: #fafafa;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --border: #252525;
+  --input: #252525;
+  --ring: #d4d4d8;
+  --chart-1: #60a5fa;
+  --chart-2: #8b5cf6;
+  --chart-3: #f59e0b;
+  --chart-4: #ec4899;
+  --chart-5: #10b981;
+  --sidebar-background: #1f2937;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #60a5fa;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #e5e7eb;
+  --sidebar-border: #374151;
+  --sidebar-ring: #3b82f6;
+}
+
+/* Apply Themes */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--background, #0a0a0a);
+    color: var(--foreground, #fafafa);
+  }
+}
+
+/* Border and Radius Utilities */
+/** {*/
+/*  border-color: var(--border);*/
+/*  border-radius: var(--radius);*/
+/*}*/
+
+
+/* Custom Text Balance (Fallback for text-wrap: balance) */
+.text-balance {
+  /* text-wrap: balance không được hỗ trợ rộng rãi, dùng fallback */
+  text-align: justify;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+}

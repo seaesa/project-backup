@@ -1,0 +1,14 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 1022687689440-7hfl0kmgrck2gtes2v55cij5igvroesg.apps.googleusercontent.com
+            client-secret: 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
+            scope: openid, email, profile
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oasuth2/v3/userinfo

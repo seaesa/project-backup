@@ -1,0 +1,552 @@
+.movie-detail-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a0a0a 0%, #000000 70%, #1a0a0a 100%);
+    padding-bottom: 4rem;
+}
+
+/* Loading and Error Messages */
+.loading-message,
+.error-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #cccccc;
+}
+
+.error-message {
+    color: #ff6b6b;
+}
+
+/* Modal Styles (for Trailer) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(229, 9, 20, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-content .close:hover {
+    background: #e50914;
+    transform: scale(1.1);
+}
+
+.modal-content iframe {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%; /* Ensure iframe takes full width of modal content */
+    height: 400px; /* Default height, can be adjusted */
+}
+
+/* Hero Section */
+.detail-hero-section {
+    position: relative;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 4rem;
+    margin-top: 40px;
+    overflow: hidden;
+}
+
+.detail-hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(229, 9, 20, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.detail-hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.detail-hero-content .poster {
+    width: 300px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+}
+
+.detail-hero-content .poster:hover {
+    transform: scale(1.03);
+}
+
+.detail-hero-content .info {
+    flex: 1;
+    padding-top: 20px;
+}
+
+.detail-hero-content .badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid;
+    backdrop-filter: blur(5px);
+}
+
+.detail-badge.age {
+    background: rgba(229, 9, 20, 0.8);
+    border-color: rgba(229, 9, 20, 0.3);
+    color: white;
+}
+
+.detail-badge.showing {
+    background: rgba(34, 197, 94, 0.8);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: white;
+}
+
+.detail-hero-content .title {
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    background-clip: text;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8);
+}
+
+.detail-hero-content .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cccccc;
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: rgba(42, 42, 42, 0.5);
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: 1px solid rgba(229, 9, 20, 0.2);
+}
+
+.detail-item svg {
+    color: #e50914;
+    flex-shrink: 0;
+}
+
+.detail-hero-content .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-book,
+.btn-favorite,
+.btn-share,
+.btn-trailer {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-book {
+    background: linear-gradient(135deg, #e50914, #b8070f);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+}
+
+.btn-book:hover {
+    background: linear-gradient(135deg, #b8070f, #8b0000);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(229, 9, 20, 0.5);
+}
+
+.btn-favorite,
+.btn-share {
+    background: rgba(42, 42, 42, 0.8);
+    color: #cccccc;
+    border: 2px solid rgba(229, 9, 20, 0.2);
+    padding: 14px 20px;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-favorite:hover,
+.btn-share:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-favorite.active:hover {
+    color: #ff1a1a;
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.3);
+}
+
+.btn-trailer {
+    background: transparent;
+    color: #e50914;
+    border: 2px solid #e50914;
+    box-shadow: 0 6px 15px rgba(229, 9, 20, 0.2);
+}
+
+.btn-trailer:hover {
+    background: #e50914;
+    color: white;
+    border-color: #e50914;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+}
+
+/* Main Content Area */
+.detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.detail-container .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Main info takes 2/3, sidebar 1/3 */
+    gap: 40px;
+}
+
+.info-section,
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.detail-card {
+    background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.detail-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    padding: 16px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+}
+
+.detail-card-content {
+    padding: 30px;
+}
+
+.description {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+.detail-card-content .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.detail-card-content .info-grid > div {
+    background: transparent; /* Dark background for contrast */
+    padding: 0;
+    border-radius: 10px;
+    border: none; /* Slightly darker white border for contrast */
+    transition: all 0.3s ease;
+}
+
+.detail-card-content .info-grid > div:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: transparent; /* More visible white border on hover */
+    box-shadow: none; /* Subtle shadow on hover */
+}
+
+.detail-card-content .info-grid h4 {
+    font-size: 1rem; /* Slightly larger label */
+    color: #ffffff; /* Lighter gray for labels */
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.detail-card-content .info-grid p {
+    font-size: 1rem;
+    color: #cccccc;
+    font-weight: 600;
+}
+
+/* Sidebar specific styles */
+.sidebar .detail-card-content p {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar .detail-card-content p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar .detail-card-content .detail-badge {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .detail-hero-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .detail-hero-content .info {
+        padding-top: 0;
+    }
+
+    .detail-hero-content .poster {
+        width: 250px;
+        height: 375px;
+    }
+
+    .detail-hero-content .details {
+        justify-content: center;
+    }
+
+    .detail-hero-content .actions {
+        justify-content: center;
+    }
+
+    .detail-container .grid {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-detail-page {
+        padding-bottom: 2rem;
+    }
+
+    .detail-hero-section {
+        padding: 40px 15px;
+        margin-bottom: 2rem;
+    }
+
+    .detail-hero-content .poster {
+        width: 200px;
+        height: 300px;
+    }
+
+    .detail-hero-content .title {
+        font-size: 2.5rem;
+    }
+
+    .detail-item {
+        font-size: 1rem;
+        padding: 8px 15px;
+    }
+
+    .btn-book,
+    .btn-trailer {
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+
+    .btn-favorite,
+    .btn-share {
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+    }
+
+    .detail-card-title {
+        font-size: 1.3rem;
+        padding: 20px 25px;
+    }
+
+    .detail-card-content {
+        padding: 25px;
+    }
+
+    .detail-card-content .description {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .detail-card-content .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .modal-content iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-hero-section {
+        padding: 30px 10px;
+    }
+
+    .detail-hero-content .title {
+        font-size: 2rem;
+    }
+
+    .detail-hero-content .details {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detail-item {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .detail-hero-content .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-book,
+    .btn-trailer {
+        width: 100%;
+    }
+
+    .btn-favorite,
+    .btn-share {
+        width: 100%;
+        border-radius: 8px; /* Make them rectangular on very small screens */
+        height: auto;
+        padding: 14px 20px;
+    }
+
+    .detail-card-title {
+        font-size: 1.2rem;
+        padding: 18px 20px;
+    }
+
+    .detail-card-content {
+        padding: 20px;
+    }
+
+    .modal-content iframe {
+        height: 250px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(42, 42, 42, 0.3); /* Darker track */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(229, 9, 20, 0.5); /* Red accent thumb */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(229, 9, 20, 0.7); /* Darker red on hover */
+}
+
+/* Selection Styles */
+::selection {
+    background: rgba(229, 9, 20, 0.3);
+    color: white;
+}
+
+::-moz-selection {
+    background: rgba(229, 9, 20, 0.3);
+    color: white;
+}

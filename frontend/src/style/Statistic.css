@@ -1,0 +1,449 @@
+/* General Styles */
+.statistic-container {
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    margin-top: 55px;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%); /* Deep, subtle dark gradient */
+    color: #f0f0f0; /* Brighter text for general content */
+    font-family: "Inter", -apple-system, BlinkMacMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.statistic-container::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(229, 9, 20, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(184, 7, 15, 0.05) 0%, transparent 50%); /* Softer red accents */
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- Back Button --- */
+.statistic-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding: 0.85rem 1.5rem;
+    background: linear-gradient(135deg, #e50914, #b8070f); /* Consistent red gradient */
+    color: #ffffff;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease; /* Combined transition */
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3); /* Consistent red shadow */
+}
+
+.statistic-back-button:hover {
+    background: linear-gradient(135deg, #b8070f, #8b0000); /* Darker red on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4); /* Enhanced shadow on hover */
+}
+
+/* --- Error Message --- */
+.statistic-error {
+    background-color: rgba(239, 68, 68, 0.15); /* Softer red background */
+    border: 1px solid rgba(239, 68, 68, 0.4); /* Red border */
+    color: #fca5a5; /* Lighter red text */
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* --- Section Titles --- */
+.statistic-title,
+.statistic-members-title {
+    font-size: 45px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6); /* Stronger, diffused shadow */
+    background-clip: text;
+}
+
+/* --- Card-like Sections (Containers for content) --- */
+.statistic-today-revenue,
+.statistic-transactions,
+.statistic-filters,
+.statistic-members-table-container,
+.statistic-chart-container {
+    background: linear-gradient(145deg, #1a1a1a, #2a2a2a); /* Consistent card gradient */
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); /* Softer, deeper shadow */
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle white border */
+    transition: all 0.3s ease;
+}
+
+.statistic-today-revenue:hover,
+.statistic-transactions:hover,
+.statistic-filters:hover,
+.statistic-members-table-container:hover,
+.statistic-chart-container:hover {
+    transform: translateY(-5px); /* Subtle lift on hover */
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5); /* Enhanced shadow on hover */
+    border-color: rgba(255, 255, 255, 0.15); /* Slightly more visible border on hover */
+}
+
+/* --- Today's Revenue Section --- */
+.statistic-today-title {
+    font-size: 1.6rem; /* Slightly smaller, more balanced */
+    font-weight: 700;
+    color: #d0d0d0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Lighter separator */
+    padding-bottom: 0.75rem;
+}
+
+.statistic-today-amount {
+    font-size: 3.2rem; /* Slightly smaller, still prominent */
+    font-weight: 900;
+    color: #e50914; /* Vibrant red */
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em; /* Slightly less tight */
+    text-shadow: 0 0 15px rgba(229, 9, 20, 0.5); /* Stronger glow */
+}
+
+.statistic-today-tickets {
+    font-size: 1.1rem; /* Slightly smaller */
+    color: #b0b0b0; /* Brighter muted text */
+}
+
+.statistic-no-data {
+    color: #b0b0b0; /* Brighter muted text */
+    font-style: italic;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* --- Transactions History Section --- */
+.statistic-transactions-title {
+    font-size: 1.5rem; /* Consistent with other section titles */
+    font-weight: 600;
+    color: #d0d0d0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.75rem;
+}
+
+.statistic-no-transactions {
+    color: #b0b0b0; /* Brighter muted text */
+    font-style: italic;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* --- Table Styles (General) --- */
+.statistic-transactions-table,
+.statistic-revenue-table,
+.statistic-movie-branch-table,
+.statistic-members-table {
+    width: 80%;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.95rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin: auto;
+}
+
+.statistic-transactions-table thead,
+.statistic-revenue-table thead,
+.statistic-movie-branch-table thead,
+.statistic-members-table thead {
+    background: linear-gradient(180deg, #2a2a2a, #3a3a3a);
+}
+
+.statistic-transactions-table th,
+.statistic-revenue-table th,
+.statistic-movie-branch-table th,
+.statistic-members-table th {
+    padding: 0.9rem 1.2rem; /* Reduced padding for less empty space */
+    color: #ffffff; /* White text for headers */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e50914; /* Stronger red line under headers */
+    position: sticky; /* Keep headers sticky on scroll */
+    top: 0;
+    z-index: 1;
+    text-align: center;
+}
+
+.statistic-transactions-table td,
+.statistic-revenue-table td,
+.statistic-movie-branch-table td,
+.statistic-members-table td {
+    padding: 0.8rem 1.2rem; /* Reduced padding for cells */
+    color: #f8f8f8; /* Brighter white for cell text */
+    vertical-align: middle;
+    box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.05); /* Very subtle line */
+    text-align: center;
+}
+
+.statistic-transactions-table tbody tr:nth-child(even),
+.statistic-revenue-table tbody tr:nth-child(even),
+.statistic-movie-branch-table tbody tr:nth-child(even),
+.statistic-members-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03); /* Very subtle alternating row color */
+}
+
+.statistic-transactions-table tbody tr:hover,
+.statistic-revenue-table tbody tr:hover,
+.statistic-movie-branch-table tbody tr:hover,
+.statistic-members-table tbody tr:hover {
+    background-color: rgba(229, 9, 20, 0.08); /* Subtle red tint on hover */
+    transition: background-color 0.2s ease-in-out;
+}
+
+.statistic-transactions-table tbody tr:last-child td,
+.statistic-revenue-table tbody tr:last-child td,
+.statistic-movie-branch-table tbody tr:last-child td,
+.statistic-members-table tbody tr:last-child td {
+    box-shadow: none; /* Remove bottom shadow for the last row */
+}
+
+/* --- Filter Controls --- */
+.statistic-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.statistic-mode-label,
+.statistic-month-label,
+.statistic-year-label,
+.statistic-branch-label,
+.statistic-movie-label,
+.statistic-start-date-label,
+.statistic-end-date-label {
+    display: flex;
+    flex-direction: column;
+    color: #d0d0d0;
+    font-size: 0.95rem;
+}
+
+.statistic-mode-label span,
+.statistic-month-label span,
+.statistic-year-label span,
+.statistic-branch-label span,
+.statistic-movie-label span,
+.statistic-start-date-label span,
+.statistic-end-date-label span {
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+}
+
+.statistic-mode-select,
+.statistic-month-input,
+.statistic-year-input,
+.statistic-branch-select,
+.statistic-movie-select,
+.statistic-start-date-input,
+.statistic-end-date-input,
+.statistic-search-input {
+    padding: 0.85rem 1.2rem; /* Slightly more padding */
+    border-radius: 0.5rem;
+    background-color: #262626;
+    border: 1px solid #444444;
+    color: #e0e0e0;
+    outline: none;
+    transition: all 0.2s ease; /* Combined transition */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.statistic-mode-select {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23d0d0d0" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center; /* Centered vertically */
+    background-size: 1.2rem auto;
+}
+
+.statistic-mode-select:focus,
+.statistic-month-input:focus,
+.statistic-year-input:focus,
+.statistic-branch-select:focus,
+.statistic-movie-select:focus,
+.statistic-start-date-input:focus,
+.statistic-end-date-input:focus,
+.statistic-search-input:focus {
+    border-color: #e50914; /* Red accent on focus */
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.4); /* Red ring on focus */
+    background-color: #333333; /* Slightly lighter on focus */
+}
+
+.statistic-mode-select:disabled,
+.statistic-month-input:disabled,
+.statistic-year-input:disabled,
+.statistic-branch-select:disabled,
+.statistic-movie-select:disabled,
+.statistic-start-date-input:disabled,
+.statistic-end-date-input:disabled,
+.statistic-search-input:disabled {
+    opacity: 0.6; /* Slightly more opaque for disabled */
+    cursor: not-allowed;
+    background-color: #1f1f1f;
+    border-color: #333333;
+}
+
+.statistic-date-filters,
+.statistic-movie-branch-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- Loading Message --- */
+.statistic-loading {
+    color: #f0f0f0; /* Brighter text */
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 2rem;
+    background-color: #1c1c1c;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Chart Styling --- */
+.statistic-chart,
+.statistic-movie-branch-chart {
+    max-height: 480px; /* Slightly taller charts */
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Members Section --- */
+.statistic-total-members {
+    font-size: 1.3rem;
+    color: #d0d0d0;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.statistic-total-members span {
+    font-weight: bold;
+    color: #e50914; /* Red accent for the total number */
+    font-size: 1.5rem;
+}
+
+.statistic-search-input {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.statistic-no-members {
+    padding: 1rem;
+    text-align: center;
+    color: #b0b0b0; /* Brighter muted text */
+    font-style: italic;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 767px) {
+    .statistic-container {
+        padding: 1rem;
+    }
+    .statistic-title,
+    .statistic-members-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    .statistic-today-amount {
+        font-size: 2.8rem;
+    }
+    .statistic-today-title,
+    .statistic-transactions-title {
+        font-size: 1.5rem;
+    }
+    .statistic-transactions-table,
+    .statistic-revenue-table,
+    .statistic-movie-branch-table,
+    .statistic-members-table {
+        font-size: 0.85rem;
+        /* min-width: unset; */ /* Removed to allow table to shrink naturally */
+    }
+    .statistic-transactions-table th,
+    .statistic-revenue-table th,
+    .statistic-movie-branch-table th,
+    .statistic-members-table th,
+    .statistic-transactions-table td,
+    .statistic-revenue-table td,
+    .statistic-movie-branch-table td,
+    .statistic-members-table td {
+        padding: 0.7rem 0.8rem;
+    }
+    .statistic-filters {
+        grid-template-columns: 1fr;
+    }
+    .statistic-date-filters,
+    .statistic-movie-branch-filters {
+        grid-template-columns: 1fr;
+    }
+    .overflow-x-auto {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Enable smooth scrolling on iOS */
+    }
+}
+
+/* Focus states for accessibility */
+.statistic-back-button:focus,
+.statistic-mode-select:focus,
+.statistic-month-input:focus,
+.statistic-year-input:focus,
+.statistic-branch-select:focus,
+.statistic-movie-select:focus,
+.statistic-start-date-input:focus,
+.statistic-end-date-input:focus,
+.statistic-search-input:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.4);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(42, 42, 42, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(229, 9, 20, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(229, 9, 20, 0.7);
+}
+
+/* Selection Styles */
+::selection {
+    background: rgba(229, 9, 20, 0.3);
+    color: white;
+}
+
+::-moz-selection {
+    background: rgba(229, 9, 20, 0.3);
+    color: white;
+}

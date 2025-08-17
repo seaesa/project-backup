@@ -1,0 +1,17 @@
+export default {
+  "home.welcome": "Welcome to CIMS CINEMA",
+  "home.heroSubtitle": "Discover the amazing world of cinema",
+  "home.bookNow": "Book Now",
+  "home.viewDetails": "View Details",
+  "home.nowShowing": "Now Showing",
+  "home.comingSoon": "Coming Soon",
+  "home.quickBooking": "Quick Booking",
+  "home.selectCinema": "Select Cinema",
+  "home.selectDate": "Select Date",
+  "home.selectTime": "Select Time",
+  "home.searchMovies": "Search Movies",
+  "home.searchPlaceholder": "Enter movie name...",
+  "home.membershipTitle": "VIP Membership",
+  "home.membershipDesc": "Enjoy special privileges",
+  "home.joinNow": "Join Now",
+};

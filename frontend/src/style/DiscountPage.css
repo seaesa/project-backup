@@ -1,0 +1,338 @@
+.discount-table-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%); /* Consistent dark gradient */
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.page-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 750;
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    background-clip: text;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8);
+    margin-bottom: 70px;
+    margin-top: 50px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.discount-info-text,
+.error-text {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #cccccc;
+    margin-top: 40px;
+    animation: fadeIn 0.5s ease-out;
+    padding: 20px; /* Add some padding for readability */
+}
+
+.error-text {
+    color: #ef4444;
+}
+
+/* Discount Card Grid */
+.discount-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.discount-card {
+    background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+    border: 1px solid rgba(229, 9, 20, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.discount-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 20px;
+}
+
+.discount-card:hover::before {
+    opacity: 1;
+}
+
+.discount-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.code {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: whitesmoke;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.percent {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #4ade80;
+}
+
+.desc {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.date-range {
+    font-size: 0.95rem;
+    color: #888888;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-range i {
+    color: #e50914;
+}
+
+.discount-extra-info {
+    margin-bottom: 20px;
+}
+
+.discount-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+}
+
+.discount-edit-button {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #e50914, #b8070f);
+    border: none;
+    border-radius: 10px; /* Consistent border-radius */
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+    width: 100%;
+}
+
+.discount-edit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.discount-edit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.discount-edit-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(229, 9, 20, 0.6);
+    background: linear-gradient(135deg, #b8070f, #8b0000);
+}
+
+.discount-edit-button:hover::before {
+    left: 100%;
+}
+
+.discount-edit-button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+}
+
+/* Notification Modal */
+.notification-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.notification-content {
+    background: linear-gradient(145deg, #1a1a1a, #2a2a2a); /* Consistent card background */
+    border: 1px solid rgba(229, 9, 20, 0.3); /* Red accent border */
+    border-radius: 20px; /* Consistent border-radius */
+    padding: 40px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    animation: slideInDown 0.4s ease-out;
+}
+
+.notification-content p {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.notification-content button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #e50914, #b8070f);
+    color: white;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+}
+
+.notification-content button:hover {
+    background: linear-gradient(135deg, #b8070f, #8b0000);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .discount-table-container {
+        padding: 60px 15px 40px;
+    }
+    .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+    .discount-card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .discount-card {
+        padding: 25px;
+    }
+    .discount-card-header .code {
+        font-size: 1.5rem;
+    }
+    .discount-card-header .percent {
+        font-size: 1.8rem;
+    }
+    .discount-edit-button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+    .notification-content {
+        padding: 30px;
+        max-width: 90%;
+    }
+    .notification-content p {
+        font-size: 1rem;
+    }
+    .notification-content button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    .confirm-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    .discount-card-header .code {
+        font-size: 1.3rem;
+    }
+    .discount-card-header .percent {
+        font-size: 1.6rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
